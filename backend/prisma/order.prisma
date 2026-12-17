@@ -1,0 +1,11 @@
+model Order {
+  id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  total Decimal @db.Decimal(12, 2)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  products Product[]
+  userId String @map("user_id") @db.Uuid
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("orders")
+}

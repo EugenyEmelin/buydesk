@@ -1,0 +1,19 @@
+export const ErrorCode = {
+  // Общие / инфраструктурные
+  INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR',
+  VALIDATION_FAILED: 'VALIDATION_FAILED',
+  UNAUTHORIZED: 'UNAUTHORIZED',
+  FORBIDDEN: 'FORBIDDEN',
+  BAD_REQUEST: 'BAD_REQUEST',
+  CONFLICT: 'CONFLICT',
+  NOT_FOUND: 'NOT_FOUND',
+
+  // Домен Orders
+  ORDER_NOT_FOUND: 'ORDER_NOT_FOUND',
+  ORDER_INVALID_TRANSITION: 'ORDER_INVALID_TRANSITION',
+
+  // Домен Digital Goods
+  DIGITAL_GOOD_ACCESS_DENIED: 'DIGITAL_GOOD_ACCESS_DENIED',
+} as const;
+
+export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];

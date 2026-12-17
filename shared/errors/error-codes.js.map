@@ -1,0 +1,1 @@
+{"version":3,"file":"error-codes.js","sourceRoot":"","sources":["error-codes.ts"],"names":[],"mappings":"AAAA,MAAM,CAAC,MAAM,SAAS,GAAG;IAEvB,cAAc,EAAE,gBAAgB;IAChC,iBAAiB,EAAE,mBAAmB;IACtC,YAAY,EAAE,cAAc;IAC5B,SAAS,EAAE,WAAW;IAGtB,eAAe,EAAE,iBAAiB;IAClC,wBAAwB,EAAE,0BAA0B;IAGpD,0BAA0B,EAAE,4BAA4B;CAChD,CAAC"}
