@@ -27,6 +27,7 @@ export const errorUtils = {
       [ErrorCode.CONFLICT]: HttpStatus.CONFLICT,
       [ErrorCode.BAD_REQUEST]: HttpStatus.BAD_REQUEST,
       [ErrorCode.ORDER_NOT_FOUND]: HttpStatus.NOT_FOUND,
+      [ErrorCode.PRODUCT_NOT_FOUND]: HttpStatus.NOT_FOUND,
       [ErrorCode.ORDER_INVALID_TRANSITION]: HttpStatus.CONFLICT,
       [ErrorCode.DIGITAL_GOOD_ACCESS_DENIED]: HttpStatus.FORBIDDEN,
     };

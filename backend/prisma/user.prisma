@@ -4,6 +4,8 @@ model User {
   name String
   address String
   orders Order[]
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime? @updatedAt @db.Timestamptz(3)
 
   @@map("users")
 }
