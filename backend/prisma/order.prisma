@@ -1,11 +1,86 @@
+/// Текущий статус жизненного цикла заказа
+enum OrderStatus {
+  /// Заказ создан и ожидает подтверждения оплаты
+  PENDING_PAYMENT
+  /// Оплата успешно подтверждена платёжным провайдером
+  PAID
+  /// Заказ отменён пользователем или по таймауту оплаты
+  CANCELED
+  /// Попытка оплаты завершилась ошибкой
+  FAILED
+  /// Денежные средства возвращены покупателю
+  REFUNDED
+}
+
+/// Платёжный провайдер, через который обрабатывается оплата заказа
+enum PaymentProvider {
+  YOOKASSA
+}
+
+/// Статус конкретной попытки списания/инициализации платежа
+enum PaymentAttemptStatus {
+  /// Попытка создана, ожидает подтверждения со стороны провайдера
+  PENDING
+  /// Платёж по попытке успешно прошёл
+  SUCCEEDED
+  /// Попытка отменена
+  CANCELED
+  /// Попытка завершилась ошибкой
+  FAILED
+}
+
+/// Заказ покупателя и связанные с ним метаданные оплаты
 model Order {
+  /// Уникальный идентификатор заказа (UUIDv7 — сортируемый по времени)
   id String @id @default(dbgenerated("uuidv7()")) @db.Uuid
+
+  /// Итоговая сумма заказа (12 знаков всего, 2 после запятой для копеек)
   total Decimal @db.Decimal(12, 2)
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+
+  /// Валюта заказа в формате ISO 4217 (например, RUB, USD, EUR)
+  currency String @default("RUB") @db.VarChar(3)
+
+  /// Дата и время создания заказа (момент оформления, до оплаты)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  /// Дата и время последнего обновления записи заказа
+  updatedAt DateTime? @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  /// Позиции (товары), входящие в заказ
   products Product[]
+
+  /// Идентификатор пользователя, оформившего заказ
   userId String @map("user_id") @db.Uuid
+
+  /// Референс на пользователя-покупателя
   user User @relation(fields: [userId], references: [id])
+
+  /// Текущий статус заказа
+  status OrderStatus @default(PENDING_PAYMENT)
+
+  /// Выбранный платёжный провайдер (заполняется при инициализации оплаты)
+  paymentProvider PaymentProvider?
+
+  /// Внешний идентификатор платежа на стороне платёжного провайдера
+  paymentId String? @unique @map("payment_id")
+
+  /// Ссылка на платёжную страницу для редиректа пользователя (действует ограниченное время)
+  paymentUrl String? @map("payment_url")
+
+  /// Дата и время фактического подтверждения оплаты провайдером (null, если не оплачен)
+  paidAt DateTime? @map("paid_at") @db.Timestamptz(3)
+
+  /// История попыток оплаты и связанных ошибок
+  paymentAttempts PaymentAttempt[]
+
+  // Гарантирует уникальность платежа в рамках конкретного провайдера (для безопасного поиска по вебхуку)
+  @@unique([paymentProvider, paymentId])
+
+  // Ускоряет выборку истории заказов конкретного пользователя
+  @@index([userId])
+
+  // Ускоряет фильтрацию заказов по статусу (например, поиск просроченных PENDING_PAYMENT)
+  @@index([status])
 
   @@map("orders")
 }
